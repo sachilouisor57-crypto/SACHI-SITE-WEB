@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SACHI.COM - Informaticien, Gestionnaire de Projet & Digital Marketer</title>
+    <meta name="description" content="Sachiel Louisor - Expert en Informatique, Gestion de Projet et Marketing Digital. Solutions complètes pour vos projets digitaux.">
+    <meta name="keywords" content="informaticien, gestionnaire de projet, marketing digital, développement web, Haïti, portfolio professionnel">
+    <meta name="author" content="Sachiel Louisor">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#2d5aa0',
+                            light: '#4a7bc8',
+                            dark: '#1a3d7a'
+                        },
+                        secondary: {
+                            DEFAULT: '#00a8a8',
+                            light: '#00c9c9',
+                            dark: '#008787'
+                        },
+                        accent: {
+                            DEFAULT: '#ff6b6b',
+                            light: '#ff8e8e',
+                            dark: '#e05555'
+                        },
+                        tech: {
+                            DEFAULT: '#6c5ce7',
+                            light: '#897dec',
+                            dark: '#5649d4'
+                        },
+                        neutral: {
+                            light: '#f8fafc',
+                            DEFAULT: '#e2e8f0',
+                            dark: '#64748b'
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'poppins': ['Poppins', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                        'bounce-slow': 'bounce 2s infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #2d5aa0 0%, #00a8a8 50%, #6c5ce7 100%);
+        }
+        
+        .tech-gradient {
+            background: linear-gradient(135deg, #6c5ce7 0%, #2d5aa0 50%, #00a8a8 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(90deg, #2d5aa0, #00a8a8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .text-tech-gradient {
+            background: linear-gradient(90deg, #6c5ce7, #2d5aa0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .skill-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #2d5aa0, #00a8a8);
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(45, 90, 160, 0.1), rgba(108, 92, 231, 0.1));
+            filter: blur(40px);
+            z-index: -1;
+        }
+        
+        .contact-card {
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 168, 168, 0.2);
+        }
+        
+        .service-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+        
+        .badge {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="font-inter bg-neutral-light text-gray-800">
+    <!-- Floating Background Shapes -->
+    <div class="floating-shape w-64 h-64 -top-20 -left-20 animate-float"></div>
+    <div class="floating-shape w-96 h-96 -bottom-40 -right-40 animate-float" style="animation-delay: 2s;"></div>
+    <div class="floating-shape w-48 h-48 top-1/2 left-1/4 animate-float" style="animation-delay: 1s;"></div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 glass-effect shadow-lg">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 rounded-full tech-gradient flex items-center justify-center shadow-lg">
+                        <i class="fas fa-laptop-code text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold text-primary-dark">SACHI<span class="text-accent">.</span>COM</span>
+                        <div class="text-xs text-gray-600 font-medium">Expert Digital Haïtien</div>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <ul class="hidden md:flex space-x-8">
+                    <li><a href="#hero" class="font-medium hover:text-primary transition-colors duration-300 relative group">
+                        <i class="fas fa-home mr-2"></i>Accueil
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
+                    </a></li>
+                    <li><a href="#services" class="font-medium hover:text-primary transition-colors duration-300 relative group">
+                        <i class="fas fa-cogs mr-2"></i>Services
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
+                    </a></li>
+                    <li><a href="#projects" class="font-medium hover:text-primary transition-colors duration-300 relative group">
+                        <i class="fas fa-project-diagram mr-2"></i>Projets
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
+                    </a></li>
+                    <li><a href="#about" class="font-medium hover:text-primary transition-colors duration-300 relative group">
+                        <i class="fas fa-user mr-2"></i>À propos
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
+                    </a></li>
+                    <li><a href="#contact" class="font-medium hover:text-primary transition-colors duration-300 relative group">
+                        <i class="fas fa-phone-alt mr-2"></i>Contact
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
+                    </a></li>
+                </ul>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-primary-dark">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-4 animate-slide-up">
+                <a href="#hero" class="block py-3 px-4 rounded-lg hover:bg-primary/10 transition-colors flex items-center">
+                    <i class="fas fa-home mr-3"></i>Accueil
+                </a>
+                <a href="#services" class="block py-3 px-4 rounded-lg hover:bg-primary/10 transition-colors flex items-center">
+                    <i class="fas fa-cogs mr-3"></i>Services
+                </a>
+                <a href="#projects" class="block py-3 px-4 rounded-lg hover:bg-primary/10 transition-colors flex items-center">
+                    <i class="fas fa-project-diagram mr-3"></i>Projets
+                </a>
+                <a href="#about" class="block py-3 px-4 rounded-lg hover:bg-primary/10 transition-colors flex items-center">
+                    <i class="fas fa-user mr-3"></i>À propos
+                </a>
+                <a href="#contact" class="block py-3 px-4 rounded-lg hover:bg-primary/10 transition-colors flex items-center">
+                    <i class="fas fa-phone-alt mr-3"></i>Contact
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center relative overflow-hidden pt-16">
+        <div class="container mx-auto px-6 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Hero Content -->
+                <div class="animate-fade-in">
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-4 py-2 rounded-full bg-primary/10 text-primary font-semibold flex items-center">
+                            <i class="fas fa-laptop-code mr-2"></i>Informaticien
+                        </span>
+                        <span class="px-4 py-2 rounded-full bg-secondary/10 text-secondary font-semibold flex items-center">
+                            <i class="fas fa-tasks mr-2"></i>Gestionnaire de Projet
+                        </span>
+                        <span class="px-4 py-2 rounded-full bg-tech/10 text-tech font-semibold flex items-center">
+                            <i class="fas fa-chart-line mr-2"></i>Digital Marketer
+                        </span>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-6">
+                        <span class="text-gradient">SACHIEL</span>
+                        <br>
+                        <span class="text-gray-800">LOUISOR</span>
+                    </h1>
+                    
+                    <div class="text-2xl md:text-3xl font-semibold mb-6">
+                        <span class="text-tech-gradient">Expert Digital Haïtien</span>
+                    </div>
+                    
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        <span class="font-bold text-primary">Informaticien certifié</span> et 
+                        <span class="font-bold text-secondary">Gestionnaire de projet</span> spécialisé dans les solutions digitales. 
+                        Je combine expertise technique et stratégique pour transformer vos idées en projets concrets et performants.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 mb-12">
+                        <button onclick="scrollToSection('projects')" class="px-8 py-4 rounded-full gradient-bg text-white font-semibold hover-lift transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl flex items-center">
+                            <i class="fas fa-eye mr-3"></i>Voir mes réalisations
+                        </button>
+                        <button onclick="downloadCV()" class="px-8 py-4 rounded-full border-2 border-primary text-primary font-semibold hover:bg-primary hover:text-white transition-all duration-300 hover-lift flex items-center">
+                            <i class="fas fa-download mr-3"></i>Télécharger CV
+                        </button>
+                        <button onclick="scrollToSection('contact')" class="px-8 py-4 rounded-full bg-accent text-white font-semibold hover:bg-accent-dark transition-all duration-300 hover-lift flex items-center">
+                            <i class="fas fa-comments mr-3"></i>Contact rapide
+                        </button>
+                    </div>
+                    
+                    <!-- Quick Contact Info -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-6 bg-white rounded-2xl shadow-lg">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+                                <i class="fas fa-phone text-primary"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-600">Appelez-moi</div>
+                                <div class="font-bold text-primary">+(509) 4410-0363</div>
+                                <div class="font-bold text-primary">+(509) 4227-4237</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope text-secondary"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-600">Email professionnel</div>
+                                <div class="font-bold text-secondary">sachilouisor57@gmail.com</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Image/Illustration -->
+                <div class="relative">
+                    <div class="relative w-full max-w-lg mx-auto">
+                        <div class="absolute -top-6 -left-6 w-64 h-64 rounded-full bg-gradient-to-br from-primary/20 to-tech/20 animate-pulse-slow"></div>
+                        <div class="absolute -bottom-6 -right-6 w-64 h-64 rounded-full bg-gradient-to-tr from-secondary/20 to-primary/20 animate-pulse-slow" style="animation-delay: 1s;"></div>
+                        
+                        <div class="relative bg-white rounded-3xl shadow-2xl overflow-hidden hover-lift p-8">
+                            <div class="text-center mb-8">
+                                <div class="w-24 h-24 rounded-full gradient-bg flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-user-tie text-white text-3xl"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-800">Profil Professionnel</h3>
+                                <p class="text-gray-600">Expertise multidisciplinaire</p>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm font-medium text-gray-700 flex items-center">
+                                            <i class="fas fa-code mr-2 text-tech"></i>Développement
+                                        </span>
+                                        <span class="text-sm font-bold text-tech">90%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm font-medium text-gray-700 flex items-center">
+                                            <i class="fas fa-project-diagram mr-2 text-primary"></i>Gestion de Projet
+                                        </span>
+                                        <span class="text-sm font-bold text-primary">85%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm font-medium text-gray-700 flex items-center">
+                                            <i class="fas fa-bullseye mr-2 text-secondary"></i>Marketing Digital
+                                        </span>
+                                        <span class="text-sm font-bold text-secondary">80%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="width: 80%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm font-medium text-gray-700 flex items-center">
+                                            <i class="fas fa-users mr-2 text-accent"></i>Réseaux Sociaux
+                                        </span>
+                                        <span class="text-sm font-bold text-accent">88%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="width: 88%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 pt-6 border-t border-gray-200">
+                                <div class="flex justify-center space-x-4">
+                                    <a href="https://facebook.com/sachiel.louisor" target="_blank" class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition-colors">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                    <a href="https://instagram.com/sachiel.louisor" target="_blank" class="w-10 h-10 rounded-full bg-pink-600 text-white flex items-center justify-center hover:bg-pink-700 transition-colors">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                    <a href="https://linkedin.com/in/sachiel-louisor" target="_blank" class="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center hover:bg-blue-600 transition-colors">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </a>
+                                    <a href="https://wa.me/50944100363" target="_blank" class="w-10 h-10 rounded-full bg-green-500 text-white flex items-center justify-center hover:bg-green-600 transition-colors">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    <span class="text-gradient">Services Professionnels</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Des solutions complètes adaptées à vos besoins digitaux
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1: Développement Informatique -->
+                <div class="service-card bg-gradient-to-br from-white to-neutral-light rounded-2xl p-8 shadow-xl hover-lift group transition-all duration-300 border border-gray-100">
+                    <div class="w-16 h-16 rounded-2xl tech-gradient flex items-center justify-center mb-6 service-icon">
+                        <i class="fas fa-code text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Développement Informatique</h3>
+                    <p class="text-gray-600 mb-6">
+                        Solutions techniques sur mesure : sites web, applications, bases de données et systèmes d'information.
+                    </p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-tech mr-3"></i>
+                            <span>Développement Web (HTML5, CSS3, JavaScript)</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-tech mr-3"></i>
+                            <span>Applications Desktop & Mobile</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-tech mr-3"></i>
+                            <span>Bases de données & Systèmes</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-tech mr-3"></i>
+                            <span>Maintenance & Support technique</span>
+                        </li>
+                    </ul>
+                    <div class="flex items-center justify-between">
+                        <span class="text-tech font-bold">À partir de 500$ HT</span>
+                        <button onclick="contactForService('Développement Informatique')" class="px-4 py-2 rounded-full bg-tech/10 text-tech font-semibold hover:bg-tech hover:text-white transition-colors duration-300">
+                            Demander un devis
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Service 2: Gestion de Projet Digital -->
+                <div class="service-card bg-gradient-to-br from-white to-neutral-light rounded-2xl p-8 shadow-xl hover-lift group transition-all duration-300 border border-gray-100">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-primary-light flex items-center justify-center mb-6 service-icon">
+                        <i class="fas fa-project-diagram text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Gestion de Projet Digital</h3>
+                    <p class="text-gray-600 mb-6">
+                        Coordination complète de vos projets digitaux de la planification à la livraison.
+                    </p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-primary mr-3"></i>
+                            <span>Planification stratégique (Agile/Waterfall)</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-primary mr-3"></i>
+                            <span>Suivi & Coordination d'équipe</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-primary mr-3"></i>
+                            <span>Gestion des risques & qualité</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-primary mr-3"></i>
+                            <span>Reporting & Analyse de performance</span>
+                        </li>
+                    </ul>
+                    <div class="flex items-center justify-between">
+                        <span class="text-primary font-bold">À partir de 300$ HT</span>
+                        <button onclick="contactForService('Gestion de Projet Digital')" class="px-4 py-2 rounded-full bg-primary/10 text-primary font-semibold hover:bg-primary hover:text-white transition-colors duration-300">
+                            Demander un devis
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Service 3: Marketing Digital -->
+                <div class="service-card bg-gradient-to-br from-white to-neutral-light rounded-2xl p-8 shadow-xl hover-lift group transition-all duration-300 border border-gray-100">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-secondary to-secondary-light flex items-center justify-center mb-6 service-icon">
+                        <i class="fas fa-bullseye text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Marketing Digital</h3>
+                    <p class="text-gray-600 mb-6">
+                        Stratégies digitales pour augmenter votre visibilité et générer des leads qualifiés.
+                    </p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-secondary mr-3"></i>
+                            <span>Stratégie digitale & Analyse de marché</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-secondary mr-3"></i>
+                            <span>Campagnes publicitaires (Google, Facebook)</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-secondary mr-3"></i>
+                            <span>SEO/SEA & Optimisation conversion</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-secondary mr-3"></i>
+                            <span>Analytics & Reporting performance</span>
+                        </li>
+                    </ul>
+                    <div class="flex items-center justify-between">
+                        <span class="text-secondary font-bold">À partir de 250$ HT</span>
+                        <button onclick="contactForService('Marketing Digital')" class="px-4 py-2 rounded-full bg-secondary/10 text-secondary font-semibold hover:bg-secondary hover:text-white transition-colors duration-300">
+                            Demander un devis
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Service 4: Gestion des Réseaux Sociaux -->
+                <div class="service-card bg-gradient-to-br from-white to-neutral-light rounded-2xl p-8 shadow-xl hover-lift group transition-all duration-300 border border-gray-100">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent to-accent-light flex items-center justify-center mb-6 service-icon">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Gestion des Réseaux Sociaux</h3>
+                    <p class="text-gray-600 mb-6">
+                        Gestion professionnelle de votre présence sur les réseaux sociaux.
+                    </p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-accent mr-3"></i>
+                            <span>Stratégie de contenu & Calendrier éditorial</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-accent mr-3"></i>
+                            <span>Community Management & Engagement</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-accent mr-3"></i>
+                            <span>Création de contenu visuel</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-accent mr-3"></i>
+                            <span>Analyse de performance sociale</span>
+                        </li>
+                    </ul>
+                    <div class="flex items-center justify-between">
+                        <span class="text-accent font-bold">À partir de 200$ HT</span>
+                        <button onclick="contactForService('Gestion des Réseaux Sociaux')" class="px-4 py-2 rounded-full bg-accent/10 text-accent font-semibold hover:bg-accent hover:text-white transition-colors duration-300">
+                            Demander un devis
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Service 5: Conseil en Transformation Digitale -->
+                <div class="service-card bg-gradient-to-br from-white to-neutral-light rounded-2xl p-8 shadow-xl hover-lift group transition-all duration-300 border border-gray-100">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-600 to-purple-400 flex items-center justify-center mb-6 service-icon">
+                        <i class="fas fa-lightbulb text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Conseil en Transformation Digitale</h3>
+                    <p class="text-gray-600 mb-6">
+                        Accompagnement pour la digitalisation de votre entreprise.
+                    </p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-purple-600 mr-3"></i>
+                            <span>Audit digital & Analyse des besoins</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-purple-600 mr-3"></i>
+                            <span>Stratégie de transformation digitale</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-purple-600 mr-3"></i>
+                            <span>Formation & Accompagnement équipe</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-purple-600 mr-3"></i>
+                            <span>Implémentation solutions digitales</span>
+                        </li>
+                    </ul>
+                    <div class="flex items-center justify-between">
+                        <span class="text-purple-600 font-bold">Sur devis personnalisé</span>
+                        <button onclick="contactForService('Conseil en Transformation Digitale')" class="px-4 py-2 rounded-full bg-purple-600/10 text-purple-600 font-semibold hover:bg-purple-600 hover:text-white transition-colors duration-300">
+                            Demander un devis
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Service 6: Support & Maintenance -->
+                <div class="service-card bg-gradient-to-br from-white to-neutral-light rounded-2xl p-8 shadow-xl hover-lift group transition-all duration-300 border border-gray-100">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-600 to-green-400 flex items-center justify-center mb-6 service-icon">
+                        <i class="fas fa-headset text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Support & Maintenance</h3>
+                    <p class="text-gray-600 mb-6">
+                        Services de support technique et maintenance pour vos systèmes digitaux.
+                    </p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-600 mr-3"></i>
+                            <span>Support technique 24/7</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-600 mr-3"></i>
+                            <span>Maintenance préventive & corrective</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-600 mr-3"></i>
+                            <span>Sauvegarde & Sécurité données</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-green-600 mr-3"></i>
+                            <span>Mises à jour & Optimisation</span>
+                        </li>
+                    </ul>
+                    <div class="flex items-center justify-between">
+                        <span class="text-green-600 font-bold">Forfaits mensuels</span>
+                        <button onclick="contactForService('Support & Maintenance')" class="px-4 py-2 rounded-full bg-green-600/10 text-green-600 font-semibold hover:bg-green-600 hover:text-white transition-colors duration-300">
+                            Voir les forfaits
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gradient-to-b from-neutral-light to-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    <span class="text-gradient">Projets Récents</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Des réalisations concrètes qui démontrent mon expertise multidisciplinaire
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-xl hover-lift">
+                    <div class="relative h-64 overflow-hidden">
+                        <img 
+                            src="https://picsum.photos/600/400?random=1" 
+                            alt="Projet Instagram Startup" 
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            loading="lazy"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 rounded-full bg-accent text-white text-sm font-semibold">Social Media</span>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-white">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Lancement Instagram Startup</h3>
+                        <p class="text-gray-600 mb-4">Stratégie complète pour une startup tech haïtienne</p>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium text-gray-700">Résultat :</span>
+                                <span class="text-sm font-bold text-accent">+35% abonnés</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center">
+                                    <i class="fas fa-chart-line text-accent text-sm"></i>
+                                </div>
+                                <span class="text-sm text-gray-600">2 mois</span>
+                            </div>
+                            <button onclick="showProjectDetails(1)" class="px-4 py-2 rounded-full bg-accent/10 text-accent font-semibold hover:bg-accent hover:text-white transition-colors duration-300">
+                                Voir détails
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-xl hover-lift">
+                    <div class="relative h-64 overflow-hidden">
+                        <img 
+                            src="https://picsum.photos/600/400?random=2" 
+                            alt="Système de Gestion" 
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            loading="lazy"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 rounded-full bg-tech text-white text-sm font-semibold">Informatique</span>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-white">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Système de Gestion Commerciale</h3>
+                        <p class="text-gray-600 mb-4">Application desktop pour PME haïtienne</p>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium text-gray-700">Efficacité :</span>
+                                <span class="text-sm font-bold text-tech">+40% productivité</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 rounded-full bg-tech/10 flex items-center justify-center">
+                                    <i class="fas fa-database text-tech text-sm"></i>
+                                </div>
+                                <span class="text-sm text-gray-600">3 mois</span>
+                            </div>
